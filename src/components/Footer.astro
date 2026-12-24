@@ -1,0 +1,105 @@
+---
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-name">Sela Dental Studio</span>
+      <p>412 Mercer St, Suite 2B · Open Mon–Sat, 08:00–19:00</p>
+    </div>
+    <div class="footer-meta">
+      <span>Emergency line: (555) 234-8910</span>
+      <span>·</span>
+      <a href="#comfort">Comfort Protocol</a>
+      <span>·</span>
+      <a href="#procedures">Fee Guide</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-bar" aria-label="Quick mobile actions">
+  <a href="tel:+15552348910" class="mobile-call">In Pain? Call Now</a>
+  <a href="#booking" class="mobile-book" data-intent-trigger="pain">Book Calm Visit</a>
+</div>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-block: 2.5rem 5.5rem;
+    color: var(--ink-secondary);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer {
+      padding-block: 2.5rem;
+    }
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--ink-primary);
+  }
+
+  .footer-brand p {
+    margin: 0.25rem 0 0;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: var(--text-xs);
+  }
+
+  .mobile-sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    background-color: rgba(247, 245, 240, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .mobile-call,
+  .mobile-book {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .mobile-call {
+    background-color: var(--accent-warm-soft);
+    color: var(--accent-warm);
+  }
+
+  .mobile-book {
+    background-color: var(--bg-deep);
+    color: var(--ink-on-deep);
+  }
+
+  @media (min-width: 768px) {
+    .mobile-sticky-bar {
+      display: none;
+    }
+  }
+</style>

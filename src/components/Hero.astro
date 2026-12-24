@@ -1,0 +1,230 @@
+---
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">No-judgement studio · Pain-free protocol</span>
+      <h1 class="display-heading hero-title">
+        Dental care for people who <em>usually put it off.</em>
+      </h1>
+      <p class="hero-lead">
+        Most dental fear comes from losing control and not knowing what will happen next. At Sela, you set your numbing, audio, and hand-signal pause rules <strong>before</strong> you ever sit in the chair.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary" data-intent-trigger="nervous">
+          Book an Unhurried Visit
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#booking" class="btn btn-ghost" data-intent-trigger="pain">
+          In pain right now?
+        </a>
+      </div>
+
+      <dl class="hero-signals">
+        <div class="signal-item">
+          <dt>Same-day relief</dt>
+          <dd>Today · 15:30 open</dd>
+        </div>
+        <div class="signal-item">
+          <dt>Zero lectures</dt>
+          <dd>4.9★ across 640+ visits</dd>
+        </div>
+        <div class="signal-item">
+          <dt>Upfront pricing</dt>
+          <dd>Shown before treatment</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero-visual">
+      <div class="lounge-frame">
+        <img
+          src="/images/studio-lounge.jpg"
+          alt="Sela Dental Studio sunlit lounge with travertine stone, warm oak seating, and sage armchairs"
+          width="800"
+          height="500"
+          loading="eager"
+        />
+      </div>
+
+      <div class="calm-anchor" aria-label="4-second breathing pacer">
+        <div class="breath-ring" aria-hidden="true">
+          <span class="breath-core"></span>
+        </div>
+        <div class="breath-text">
+          <span class="breath-label">ARRIVAL PACE</span>
+          <p class="breath-caption" id="breath-cue">Inhale 4s · Exhale 4s — no waiting-room rush</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Subtle 4-second inhale / 4-second exhale cue to lower sympathetic arousal
+  const cueEl = document.getElementById('breath-cue');
+  if (cueEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let inhale = true;
+    setInterval(() => {
+      inhale = !inhale;
+      cueEl.textContent = inhale
+        ? 'Inhale gently (4s) — you are in control'
+        : 'Exhale slowly (4s) — unhurried care';
+    }, 4000);
+  }
+</script>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  .hero-title {
+    font-size: var(--text-hero);
+    margin-top: 1.1rem;
+    color: var(--ink-primary);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent-sage-strong);
+  }
+
+  .hero-lead {
+    margin-top: 1.4rem;
+    font-size: var(--text-lg);
+    color: var(--ink-secondary);
+    max-width: 52ch;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .hero-signals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 2.75rem 0 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .signal-item dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .signal-item dd {
+    margin: 0.3rem 0 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 560px) {
+    .hero-signals {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .lounge-frame {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-soft);
+    aspect-ratio: 16 / 11;
+  }
+
+  .lounge-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .calm-anchor {
+    position: relative;
+    margin-top: -2.25rem;
+    margin-inline: 1.25rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .breath-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--accent-sage);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    animation: breathe 8s ease-in-out infinite;
+  }
+
+  .breath-core {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--bg-deep);
+  }
+
+  @keyframes breathe {
+    0%, 100% {
+      transform: scale(0.84);
+      opacity: 0.85;
+    }
+    50% {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+  }
+
+  .breath-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-sage-strong);
+    display: block;
+  }
+
+  .breath-caption {
+    margin: 0.15rem 0 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+</style>

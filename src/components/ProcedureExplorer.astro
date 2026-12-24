@@ -1,0 +1,368 @@
+---
+const procedures = [
+  {
+    id: 'checkup',
+    intent: 'Routine Checkup & AirFlow',
+    duration: '35 min',
+    price: '$120 – $160',
+    sensation: 'Warm water mist & light vibration — no metal scraping.',
+    summary: 'Guided Biofilm Therapy (Swiss AirFlow) cleans gently with body-temperature water and fine erythritol powder instead of cold water and sharp scalers.',
+    steps: [
+      { phase: '01 · Settle', text: '5-minute chat in lounge lighting. Tell us any sensitive spots before we recline.' },
+      { phase: '02 · Warm Clean', text: 'Body-temperature water mist removes plaque without touching enamel with sharp hooks.' },
+      { phase: '03 · Clear Plan', text: 'We review photos together on screen. Zero pressure to book anything else today.' },
+    ],
+  },
+  {
+    id: 'pain',
+    intent: 'Same-Day Pain Relief',
+    duration: '40 min',
+    price: '$140 – $220',
+    sensation: 'Immediate topical & buffered numbing — relief within minutes.',
+    summary: 'Built for sudden toothaches, cracked fillings, or swelling. We prioritize getting you out of pain on the first visit before discussing long-term options.',
+    steps: [
+      { phase: '01 · Fast Triage', text: 'Targeted 3D X-ray of only the painful tooth—no full-mouth exam while you hurt.' },
+      { phase: '02 · Buffered Relief', text: 'Warm topical gel + pH-buffered anesthetic so numbing itself feels gentle.' },
+      { phase: '03 · Stabilize', text: 'Medicated soothing dressing or repair so you sleep comfortably tonight.' },
+    ],
+  },
+  {
+    id: 'root-canal',
+    intent: 'Calm Root Canal',
+    duration: '60 min',
+    price: '$680 – $890',
+    sensation: 'Feels like a quiet, slightly longer filling. Zero sharp pain.',
+    summary: 'Modern microscopic endodontics removes inflamed nerve tissue gently. Most patients tell us the hardest part was worrying beforehand.',
+    steps: [
+      { phase: '01 · Deep Numb Check', text: 'We test numbness with cold cotton before starting—never guessing.' },
+      { phase: '02 · Microscopic Clean', text: 'Quiet rotary instruments + noise-cancelling audio while you rest.' },
+      { phase: '03 · Seal & Protect', text: 'Tooth is sealed and cushioned so you can return to normal eating smoothly.' },
+    ],
+  },
+  {
+    id: 'veneers',
+    intent: 'Natural Ceramic Veneers',
+    duration: '2 visits',
+    price: '$950 / tooth',
+    sensation: 'Minimal-prep shaping under full comfort numbing.',
+    summary: 'Ultra-thin, hand-layered porcelain matched to natural enamel translucency—never opaque, boxy "chicklet" white.',
+    steps: [
+      { phase: '01 · Trial Smile', text: 'Test-drive a temporary 3D mock-up on your actual teeth before any shaping.' },
+      { phase: '02 · Gentle Prep', text: 'Digital scan (no goopy putty trays) and custom shade matching in natural light.' },
+      { phase: '03 · Final Bond', text: 'Precision bonding with bite calibration for natural speech and comfort.' },
+    ],
+  },
+];
+---
+
+<section id="procedures" class="section">
+  <div class="container">
+    <div class="proc-header" data-reveal>
+      <span class="eyebrow">Radical Transparency · Demystify the Unknown</span>
+      <h2 class="display-heading proc-title">What actually happens in the chair.</h2>
+      <p class="proc-subtitle">
+        Pick a visit type to see the exact chair time, honest physical sensation, and upfront fee range before you book.
+      </p>
+    </div>
+
+    <div class="proc-explorer" data-reveal>
+      <div class="proc-tabs" role="tablist" aria-label="Dental procedures">
+        {procedures.map((proc, index) => (
+          <button
+            type="button"
+            role="tab"
+            class={`proc-tab ${index === 0 ? 'is-selected' : ''}`}
+            id={`tab-${proc.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${proc.id}`}
+            data-proc-tab={proc.id}
+          >
+            <span class="tab-title">{proc.intent}</span>
+            <span class="tab-meta">{proc.duration} · {proc.price}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="proc-panels">
+        {procedures.map((proc, index) => (
+          <div
+            role="tabpanel"
+            id={`panel-${proc.id}`}
+            aria-labelledby={`tab-${proc.id}`}
+            class={`proc-panel ${index === 0 ? 'is-active' : ''}`}
+            hidden={index !== 0}
+            data-proc-panel={proc.id}
+          >
+            <div class="panel-top">
+              <div class="panel-metrics">
+                <div class="metric-box">
+                  <span class="metric-label">Chair Time</span>
+                  <span class="metric-value">{proc.duration}</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Transparent Fee</span>
+                  <span class="metric-value">{proc.price}</span>
+                </div>
+              </div>
+
+              <div class="sensation-callout">
+                <span class="metric-label">What it actually feels like</span>
+                <p>{proc.sensation}</p>
+              </div>
+            </div>
+
+            <p class="panel-summary">{proc.summary}</p>
+
+            <ol class="phase-list">
+              {proc.steps.map((step) => (
+                <li class="phase-item">
+                  <span class="phase-tag">{step.phase}</span>
+                  <p class="phase-text">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div class="panel-footer">
+              <a
+                href="#booking"
+                class="btn btn-primary"
+                data-intent-trigger={proc.id === 'pain' ? 'pain' : proc.id === 'veneers' ? 'cosmetic' : 'checkup'}
+              >
+                Book {proc.intent}
+              </a>
+              <span class="insurance-note">Direct insurance billing &amp; 0% split-pay available</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-proc-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-proc-panel]'));
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.procTab;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-selected', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      panels.forEach((panel) => {
+        const match = panel.dataset.procPanel === targetId;
+        panel.hidden = !match;
+        panel.classList.toggle('is-active', match);
+      });
+    });
+  });
+</script>
+
+<style>
+  .proc-header {
+    max-width: 62ch;
+  }
+
+  .proc-title {
+    font-size: var(--text-3xl);
+    margin-top: 1rem;
+  }
+
+  .proc-subtitle {
+    margin-top: 0.9rem;
+    font-size: var(--text-lg);
+    color: var(--ink-secondary);
+  }
+
+  .proc-explorer {
+    margin-top: 2.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .proc-explorer {
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .proc-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .proc-tab {
+    text-align: left;
+    padding: 1.05rem 1.2rem;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    transition:
+      background-color var(--dur-fast) var(--ease-calm),
+      border-color var(--dur-fast) var(--ease-calm),
+      transform var(--dur-fast) var(--ease-tactile);
+  }
+
+  .proc-tab:hover {
+    background-color: var(--bg-surface);
+  }
+
+  .proc-tab.is-selected {
+    background-color: var(--bg-elevated);
+    border-color: var(--bg-deep);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tab-title {
+    font-weight: 600;
+    font-size: var(--text-base);
+    color: var(--ink-primary);
+  }
+
+  .tab-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .proc-panel {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: var(--shadow-soft);
+    animation: panel-in var(--dur-med) var(--ease-calm);
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .panel-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 680px) {
+    .panel-top {
+      grid-template-columns: auto 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .panel-metrics {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .metric-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .metric-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    display: block;
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--ink-primary);
+    margin-top: 0.2rem;
+  }
+
+  .sensation-callout {
+    background-color: var(--accent-sage);
+    padding: 0.9rem 1.15rem;
+    border-radius: var(--radius-md);
+  }
+
+  .sensation-callout p {
+    margin: 0.25rem 0 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .panel-summary {
+    margin: 1.5rem 0 0;
+    color: var(--ink-secondary);
+    font-size: var(--text-base);
+    max-width: 64ch;
+  }
+
+  .phase-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 720px) {
+    .phase-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .phase-item {
+    padding: 1.1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .phase-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--accent-warm);
+  }
+
+  .phase-text {
+    margin: 0.45rem 0 0;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .panel-footer {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .insurance-note {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+</style>

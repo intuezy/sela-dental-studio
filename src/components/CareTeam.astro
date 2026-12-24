@@ -1,0 +1,209 @@
+---
+const notes = [
+  {
+    quote:
+      "I hadn't seen a dentist in seven years after a painful childhood extraction. The left-hand pause rule actually worked—Dr. Nadia stopped the moment I lifted my fingers and checked on me.",
+    author: 'Maya R.',
+    visit: 'Checkup & AirFlow after 7-year gap',
+  },
+  {
+    quote:
+      'Woke up with a cracked molar at 7 AM. Booked the same-day relief slot, got buffered numbing gel first, and felt zero sharp pain. Knowing the exact fee upfront took half the stress away.',
+    author: 'Daniel T.',
+    visit: 'Same-day emergency relief',
+  },
+];
+---
+
+<section id="team" class="section team-section">
+  <div class="container">
+    <div class="team-grid" data-reveal>
+      <div class="portrait-column">
+        <div class="portrait-frame">
+          <img
+            src="/images/doctor-portrait.jpg"
+            alt="Dr. Nadia Harlan smiling warmly in natural studio lighting"
+            width="640"
+            height="800"
+            loading="lazy"
+          />
+        </div>
+        <div class="doctor-badge">
+          <span class="badge-role">LEAD CLINICIAN · ANXIETY-FREE CARE</span>
+          <h3 class="doctor-name">Dr. Nadia Harlan, DDS</h3>
+          <p class="doctor-bio">
+            12 years specializing in gentle restorative care &amp; patients returning after long gaps. Zero lectures about flossing—only practical steps forward.
+          </p>
+        </div>
+      </div>
+
+      <div class="stories-column">
+        <span class="eyebrow">Humanizing the Chair · Real Relief</span>
+        <h2 class="display-heading team-heading">
+          Meet the people who <em>won't</em> rush you.
+        </h2>
+        <p class="team-lead">
+          Every Sela appointment builds in a 15-minute buffer. We never double-book chairs, and you meet your clinician upright in conversation before we ever recline the chair.
+        </p>
+
+        <div class="secondary-clinician">
+          <div>
+            <strong>Dr. Kenji Sato, DMD</strong>
+            <span>Microscopic Endodontics &amp; Same-Day Pain Relief</span>
+          </div>
+          <span class="clinician-note">Buffered anesthesia certified</span>
+        </div>
+
+        <div class="patient-notes">
+          {notes.map((n) => (
+            <blockquote class="note-card">
+              <p>“{n.quote}”</p>
+              <footer>
+                <strong>{n.author}</strong> · <span>{n.visit}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team-section {
+    background-color: var(--bg-surface);
+    border-block: 1px solid var(--border-subtle);
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .team-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .portrait-frame {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background-color: var(--bg-canvas);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .doctor-badge {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    background-color: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .badge-role {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-warm);
+  }
+
+  .doctor-name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    margin: 0.3rem 0 0.4rem;
+  }
+
+  .doctor-bio {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+  }
+
+  .team-heading {
+    font-size: var(--text-3xl);
+    margin-top: 1rem;
+  }
+
+  .team-heading em {
+    font-style: italic;
+    color: var(--accent-sage-strong);
+  }
+
+  .team-lead {
+    margin-top: 1rem;
+    font-size: var(--text-lg);
+    color: var(--ink-secondary);
+    max-width: 54ch;
+  }
+
+  .secondary-clinician {
+    margin-top: 1.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .secondary-clinician strong {
+    display: block;
+    font-size: var(--text-base);
+  }
+
+  .secondary-clinician span {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+  }
+
+  .clinician-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs) !important;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-sage);
+    color: var(--ink-primary) !important;
+  }
+
+  .patient-notes {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .note-card {
+    margin: 0;
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .note-card p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-primary);
+    line-height: 1.65;
+  }
+
+  .note-card footer {
+    margin-top: 0.85rem;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+</style>

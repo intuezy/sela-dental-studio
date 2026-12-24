@@ -1,0 +1,61 @@
+:root {
+  /* Palette: Anti-sterile, warm travertine & eucalyptus */
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #EFECE4;
+  --bg-elevated: #FAF9F5;
+  --bg-deep: #18332E;
+  --bg-deep-soft: #22443E;
+
+  --ink-primary: #171D1C;
+  --ink-secondary: #4A5451;
+  --ink-muted: #6C7672;
+  --ink-on-deep: #F4F2EC;
+  --ink-on-deep-muted: #B8C7C2;
+
+  --accent-primary: #18332E;
+  --accent-warm: #C5674B;
+  --accent-warm-soft: #F3E4DE;
+  --accent-sage: #D8E2DC;
+  --accent-sage-strong: #4F7268;
+
+  --border-subtle: rgba(23, 29, 28, 0.1);
+  --border-strong: rgba(23, 29, 28, 0.2);
+  --border-on-deep: rgba(244, 242, 236, 0.16);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.65rem, 2.4vw, 2.25rem);
+  --text-3xl: clamp(2.1rem, 3.6vw, 3.25rem);
+  --text-hero: clamp(2.75rem, 5.4vw, 4.75rem);
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-pad: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Motion: Parasympathetic, unhurried easing */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+  --dur-slow: 720ms;
+
+  /* Elevation */
+  --shadow-soft: 0 12px 32px -12px rgba(24, 51, 46, 0.08);
+  --shadow-card: 0 4px 20px -6px rgba(24, 51, 46, 0.06);
+}
